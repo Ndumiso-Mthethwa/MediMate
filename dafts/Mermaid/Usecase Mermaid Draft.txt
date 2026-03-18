@@ -1,0 +1,77 @@
+flowchart LR
+    actorPatient([Patient])
+    actorDoctor([Doctor])
+    actorCaretaker([Caretaker])
+    actorStakeholder([Stakeholder])
+
+    subgraph System["Patient Health Management System"]
+      direction LR
+
+      %% Patient Use Cases
+      subgraph UCP["Patient Actions"]
+          viewTasks(["View Task Checklist"])
+          completeTask(["Complete Task"])
+          viewStats(["View Performance Stats"])
+          viewHealth(["View Health Record"])
+          viewAppointments(["View Appointment Schedule"])
+          viewDocs(["View Documentation"])
+          
+          %% Sub-actions
+          completeExercise(["Check off Exercise\n - Capture reps / duration\n - Indicate ease"])
+          completeMedication(["Check off Medication\n - Record time\n - List meds taken"])
+          completeNutrition(["Check off Nutrition\n - Indicate portion/ingredient\n - List replacements or allergies"])
+          
+          viewStatsDetail(["Visual Performance Over Time"])
+          viewHealthDetails(["AI-composed Condition Graph"])
+          viewCurrentHealth(["Latest Health Test Results"])
+      end
+
+      %% Doctor Use Cases
+      subgraph UCD["Doctor Actions"]
+          createTreatment(["Create Treatment Plan"])
+          captureRecord(["Capture/Update Health Record"])
+          createRoutine(["Create Routine Schedule"])
+          adjustSchedule(["Auto Adjust Schedule Plan"])
+          reviewPerformance(["Review Patient Performance"])
+          submitRequirements(["Submit Patient Requirements"])
+      end
+
+      %% Caretaker Use Cases
+      subgraph UCC["Caretaker Actions"]
+          scheduleVisitation(["Schedule Visitation"])
+          uploadDocs(["Upload Medical Documents"])
+      end
+
+      %% Stakeholder Use Cases
+      subgraph UCS["Stakeholder Actions"]
+          offerSolution(["Offer Medical Aid Plan"])
+          recommendTreatment(["Recommend Treatment Options"])
+      end
+
+      
+    actorPatient --> viewTasks
+    actorPatient --> completeTask
+    actorPatient --> completeExercise
+    actorPatient --> completeMedication
+    actorPatient --> completeNutrition
+    actorPatient --> viewStats
+    actorPatient --> viewStatsDetail
+    actorPatient --> viewHealth
+    actorPatient --> viewHealthDetails
+    actorPatient --> viewCurrentHealth
+    actorPatient --> viewAppointments
+    actorPatient --> viewDocs
+
+    actorDoctor --> createTreatment
+    actorDoctor --> captureRecord
+    actorDoctor --> createRoutine
+    actorDoctor --> adjustSchedule
+    actorDoctor --> reviewPerformance
+    actorDoctor --> submitRequirements
+
+    actorCaretaker --> scheduleVisitation
+    actorCaretaker --> uploadDocs
+
+    actorStakeholder --> offerSolution
+    actorStakeholder --> recommendTreatment
+    end
